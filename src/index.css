@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Comfortaa", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+
+  --animate-float-up: float-up 14s linear infinite;
+  --animate-pop-in: pop-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-wiggle: wiggle 1.2s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
+  --animate-burst: burst 1.6s cubic-bezier(0.1, 0.8, 0.3, 1) both;
+  --animate-shine: shine 2.8s ease-in-out infinite;
+  --animate-steam: steam 2.4s ease-in-out infinite;
+
+  @keyframes float-up {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.75; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-115vh) rotate(35deg); opacity: 0; }
+  }
+  @keyframes pop-in {
+    0% { opacity: 0; transform: translateY(16px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes heartbeat {
+    0%, 60%, 100% { transform: scale(1); }
+    15%, 45% { transform: scale(1.08); }
+    30% { transform: scale(1); }
+  }
+  @keyframes burst {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.1) rotate(var(--r));
+    }
+  }
+  @keyframes shine {
+    0% { transform: translateX(-120%) skewX(-20deg); }
+    60%, 100% { transform: translateX(220%) skewX(-20deg); }
+  }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(4px) scaleY(0.8); }
+    50% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-14px) scaleY(1.2); }
+  }
+}
+
+html,
+body {
+  background: #fff1f2;
+  -webkit-tap-highlight-color: transparent;
+}
